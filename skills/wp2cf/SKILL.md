@@ -4,7 +4,7 @@ description: Migrate a public WordPress website to a static Astro site hosted on
 license: MIT
 compatibility: Needs Node.js 22.12+, npm, bash and curl. Visual compare installs Playwright + Chromium on first use. Deploying needs a Cloudflare account.
 metadata:
-  version: "0.2.0"
+  version: "0.3.1"
   repository: https://github.com/beehexacorp/wp2cf
 ---
 
@@ -79,7 +79,7 @@ verify and compare results.
    lists every post; pagination by Query Loop (`?query-N-page=`), `?paged=`, or load-more/infinite scroll; all
    sitemaps (`survey.json` → `sitemap.sources`). Put the result in the report.
    **A new kind of gap = a new test:** add the case to `tests/mock-wp.mjs` + `tests/crawl.test.mjs`, fix,
-   add a CHANGELOG entry and bump the version (the variux.com Query Loop case is the first one).
+   add a CHANGELOG entry and bump the version (the Query Loop pagination case is the first one).
 3. **Visual check — look at the images yourself.** `migration/compare/report.json` (worst first) and the PNGs
    (old | new | red diff). Target: average < 2% and no page > 10%, desktop and mobile. Typical fixes:
    - missing JS behaviour (menu toggle, slider, embeds) → a script was dropped by `DROP_SCRIPT`; relax it and

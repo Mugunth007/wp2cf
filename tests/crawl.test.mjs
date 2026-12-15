@@ -15,7 +15,7 @@ test('full export follows Query Loop pagination, sitemaps and query redirects', 
   const result = await exportMock(ws);
   const crawl = json(ws, 'migration/crawl.json');
 
-  // variux.com case: /blogs/ pages 2 and 3 exist only as ?query-9-page=N
+  // Query Loop case: /blogs/ pages 2 and 3 exist only as ?query-9-page=N
   assert.equal(crawl.queries['/blogs/query-9-page/2/'], '/blogs/?query-9-page=2');
   assert.equal(crawl.queries['/blogs/query-9-page/3/'], '/blogs/?query-9-page=3');
   for (let p = 1; p <= 5; p++) assert.ok(crawl.pages[`/post-${p}/`], `post-${p} crawled`);

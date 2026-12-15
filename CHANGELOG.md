@@ -1,8 +1,16 @@
 # Changelog
 
+## 0.3.1 - 2026-12-16
+- Fix: if Playwright is installed but its Chromium is missing or outdated (for example after a Playwright upgrade), `run.sh` now installs
+  Chromium once and retries the visual compare, instead of reporting only "compare failed". The error output is kept in `migration/compare.err`.
+- New `examples/demo-wordpress/`: a local Docker WordPress with sample content, for trying wp2cf on a throw-away site.
+- README: before/after image, a try-it section with measured numbers, issue template for sites that do not migrate well,
+  `docs/demo-script.md` (storyboard for a 60-90 s demo video), `docs/images/social-preview.png`.
+- Removed a third-party site name from the changelog, tests and SKILL.md.
+
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
-  (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (variux.com:
+  (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (a site using the Query Loop block:
   17 of 29 posts missing from the blog listing). Content queries (`query-N-page`, `paged`, `page`, `page_id`, `p`,
   `cat`, `tag`, `author`, date archives, `cpage`, Elementor/Woo paging) are now crawled, exported as static pages,
   links rewritten, old URLs sent to the new page by a small script on the base page. Tracking/search params are
@@ -14,7 +22,7 @@
 - SKILL.md: completeness check against the live site on every new migration; each new gap becomes a mock-wp test.
 - Hitting `--max-pages` is reported (`crawlTruncated`, warning) instead of silently cutting the crawl.
 - Query pages stay out of `sitemap.xml`.
-- Tests: `tests/mock-wp.mjs` (local fake WordPress with the variux.com pagination case), `tests/crawl.test.mjs`,
+- Tests: `tests/mock-wp.mjs` (local fake WordPress with the Query Loop pagination case), `tests/crawl.test.mjs`,
   crawled-site build + verify in `tests/build-fixture.sh`.
 
 ## 0.2.0 — 2026-11-29

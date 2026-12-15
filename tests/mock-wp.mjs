@@ -1,6 +1,6 @@
 // A tiny fake WordPress site for crawl tests (no REST API, like a site that blocks /wp-json/).
 // Cases from real migrations:
-// - variux.com /blogs/: Query Loop block paginates with ?query-9-page=N — pages 2+ were never exported (wp2cf 0.2.0)
+// - a blog listing: Query Loop block paginates with ?query-9-page=N — pages 2+ were never exported (wp2cf 0.2.0)
 // - /?p=12 redirects to the pretty permalink; /about/?page=2 is ignored by WordPress (same page)
 // - robots.txt lists only a pages sitemap; /orphan/ is only in wp-sitemap.xml and linked from nowhere
 // Usage: import { startMockWp } from './mock-wp.mjs'  or  node tests/mock-wp.mjs --export <workspace> [export args]
