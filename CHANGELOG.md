@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Fix: behind a proxy every run failed with "fetch failed": Node's fetch ignores `HTTPS_PROXY` / `HTTP_PROXY`.
+  `run.sh` and `deploy.sh` now source `scripts/node-env.sh`, which sets `NODE_USE_ENV_PROXY=1` when a proxy is
+  set (Node 22.21+; older Node gets a warning). `survey.mjs` run on its own says what to set (#12).
+
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
   (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (variux.com:
