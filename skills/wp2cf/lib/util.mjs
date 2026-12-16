@@ -62,6 +62,14 @@ export async function getText(url) {
   return { ok: res.ok, status: res.status, url: res.url, text: res.ok ? await res.text() : '' };
 }
 
+/** Why a fetched page is a bot-challenge interstitial (Cloudflare Turnstile & co.), else null. */
+export function challengePage({ headers = {}, title = '', html = '' } = {}) {
+  if (String(headers['cf-mitigated'] || '').toLowerCase() === 'challenge') return 'cf-mitigated=challenge';
+  if (/just a moment|performing security verification|attention required/i.test(title)) return `challenge page "${String(title).slice(0, 60)}"`;
+  if (/challenges\.cloudflare\.com\/turnstile|_cf_chl_opt|cdn-cgi\/challenge-platform/i.test(html)) return 'challenge markup';
+  return null;
+}
+
 /** Run fn over items with a concurrency limit. */
 export async function pool(items, limit, fn) {
   const out = new Array(items.length);

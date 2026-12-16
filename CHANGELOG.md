@@ -14,6 +14,20 @@
   `.gltf`, so these are downloaded instead of 404ing. (#35)
 - Fix: HTML comments are stripped before scanning for assets and links, so a commented-out `<script src>` /
   `<link>` is no longer downloaded as a (missing) asset or reported as a broken link on every page. (#45)
+- Fix: compare diffed only the top 5000 px and ignored height differences, so a page whose break sat below the
+  fold (silkcommerce.com: HubSpot forms under the footer, pages 500–670 px taller) scored 0%. The whole page is
+  now captured and diffed in chunks (the composite PNG still shows the top 5000 px), and a `heightMismatch` (px)
+  is flagged on every pair whose heights differ by more than max(50 px, 1%); `run.sh`'s summary prints
+  `heightMismatches` and the per-page Δ. (#48)
+- Fix: compare never triggered "delay JS until interaction" plugins (WP Rocket Delay JS, Perfmatters, …), so both
+  sides were screenshotted before any JS ran and sliders/heroes were never actually compared. `shot()` now fires
+  mouse-move, wheel, touchstart and keydown, then waits for network idle. (#43)
+- Fix: a Cloudflare bot-challenge page (or any HTTP ≥ 400) on either side was screenshotted and diffed as if it
+  were the real page, producing 33–79% phantom diffs. The `goto` response is now checked (status,
+  `cf-mitigated: challenge` header, challenge title/markup via the new `challengePage()` in `lib/util.mjs`);
+  such pairs are reported as `blocked: …`, left out of the average and counted in the summary. (#33)
+- Fix: lazy-loaded images (Smush, lazysizes) were often still blank in the screenshots, inflating diffs at
+  random; compare now waits until every `img` is complete (bounded at 8 s) after the scroll pass. (#13)
 
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
