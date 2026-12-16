@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0 — 2026-12-16
+- Fix: asset URLs were cut at a U+202F narrow no-break space (and other Unicode spaces) because the collector and
+  verify used `\s`, which matches them. macOS screenshot uploads ("… at 5.30.58<U+202F>PM.png") were never
+  downloaded and showed as a broken favicon/icon on every page. Both now terminate URLs on ASCII whitespace only.
+  Broken-link reports also de-duplicate the page list (one entry per page, not per occurrence). (#21)
+- Fix: root files are migrated. `export.mjs` now copies `/robots.txt` (keeping the crawl rules, repointing any
+  `Sitemap:` line at the new `/sitemap.xml`), `/favicon.ico`, `/ads.txt`, `/app-ads.txt` and
+  `/.well-known/security.txt` when the old site serves them, into `public/`, and lists them in `export.json`
+  (`rootFiles`). Previously `robots.txt` was only read for its `Sitemap:` lines, so the owner's `Disallow` rules
+  and the favicon 404'd after go-live. (#22)
+- Fix: `ASSET_EXT` now includes `.webmanifest`, `.lottie`, `.mov`, `.m4v`, `.ogv`, `.flac`, `.vtt`, `.glb`,
+  `.gltf`, so these are downloaded instead of 404ing. (#35)
+- Fix: HTML comments are stripped before scanning for assets and links, so a commented-out `<script src>` /
+  `<link>` is no longer downloaded as a (missing) asset or reported as a broken link on every page. (#45)
+
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
   (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (variux.com:

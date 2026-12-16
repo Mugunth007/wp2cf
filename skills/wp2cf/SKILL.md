@@ -4,7 +4,7 @@ description: Migrate a public WordPress website to a static Astro site hosted on
 license: MIT
 compatibility: Needs Node.js 22.12+, npm, bash and curl. Visual compare installs Playwright + Chromium on first use. Deploying needs a Cloudflare account.
 metadata:
-  version: "0.2.0"
+  version: "0.4.0"
   repository: https://github.com/beehexacorp/wp2cf
 ---
 
