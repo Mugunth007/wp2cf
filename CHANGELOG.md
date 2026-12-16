@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- Fix: sites using Jetpack / Page Optimize CSS/JS concatenation (`/_static/??/a.css,b.css` or `/_static/??-eJz…`)
+  lost all that CSS/JS, because the file list is in the query string that a static host drops (saucal.com: pages
+  almost unstyled, 27.5% average visual difference). Each concatenated URL is now downloaded once to
+  `/_static/wp2cf-<hash>.css|js` and the `<link>` / `<script>` points there, `<noscript>` copies included
+  (saucal.com: 1.2%) (#5).
+
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
   (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (variux.com:
