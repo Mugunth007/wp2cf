@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Fix: a sample run had no listing page when the REST API was blocked and the sitemaps listed no category/tag URLs
+  (syde.com: only `/` and one post). The listing now comes from the links of the homepage and the content page:
+  a category/tag/author archive first, else the posts page under a usual name (`/blog/`, `/news/`, …). The
+  `page/2/` last resort now also runs without REST (#6).
+
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
   (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (variux.com:
