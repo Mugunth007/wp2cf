@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { relativize, siteHosts, sitePath, queryPath, slugify, frontmatter, hash } from '../skills/wp2cf/lib/util.mjs';
+import { relativize, siteHosts, sitePath, queryPath, slugify, frontmatter, hash, cssUrls } from '../skills/wp2cf/lib/util.mjs';
 
 const H = siteHosts('https://example.com');
 
@@ -49,4 +49,13 @@ test('queryPath maps content queries to static paths, ignores tracking params', 
   assert.equal(q('/a/'), null);
   assert.equal(q('https://other.com/?p=1'), null);
   assert.equal(q('/?p=<script>'), null);         // unsafe values never become paths
+});
+
+test('cssUrls skips url(#id) inside inline SVG data URIs (wpcreative.com.au, issue #7)', () => {
+  const svg = `url("data:image/svg+xml,%3Csvg width='35' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_2242_1109)'%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_2242_1109'%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E")`;
+  const css = `.a{background:${svg}}.b{mask:url('data:image/svg+xml,%3Csvg mask=%22url(%23mask0)%22/%3E')}
+.c{background:url(../img/bg.png)}.d{src:url("/fonts/a.woff2") format("woff2"),url('b.woff')}
+.e{fill:url(#grad)}.f{clip-path:url(%23clip1)}.g{background:url( "x.jpg?v=1" )}
+@import "base.css";@import url(print.css) print;`;
+  assert.deepEqual(cssUrls(css), ['../img/bg.png', '/fonts/a.woff2', 'b.woff', 'x.jpg?v=1', 'base.css', 'print.css']);
 });

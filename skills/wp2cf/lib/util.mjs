@@ -148,6 +148,21 @@ export function relativize(str, hosts) {
   return out;
 }
 
+/** File references in a stylesheet: url(...) and @import targets, in order.
+ *  A quoted url("…") is read as one token, so url(#id) references inside an inline SVG data URI
+ *  (url("data:image/svg+xml,…clip-path='url(%23clip0)'…")) are not taken for files.
+ *  Data URIs and fragment references (#id, %23id) are left out. */
+export function cssUrls(css) {
+  const out = [];
+  const re = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^'"()\s]*))\s*\)|@import\s+(["'])([^"']+)\4/gi;
+  for (const m of css.matchAll(re)) {
+    const u = (m[1] ?? m[2] ?? m[3] ?? m[5] ?? '').trim();
+    if (!u || /^data:/i.test(u) || /^(#|%23)/i.test(u)) continue;
+    out.push(u);
+  }
+  return out;
+}
+
 export function slugify(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'item';

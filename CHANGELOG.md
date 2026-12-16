@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Fix: verify reported false broken links for `url(#id)` references inside inline SVG data URIs in theme CSS
+  (wpcreative.com.au: 7 of 8 "broken" links). CSS `url()`/`@import` are now read by one shared parser
+  (`cssUrls`) that treats a quoted `url("…")` as one token and skips data URIs and `#id` / `%23id` (#7).
+
 ## 0.3.0 — 2026-12-01
 - Fix: full runs missed pages behind query strings. Every link with `?` was skipped, so Query Loop pagination
   (`/blogs/?query-9-page=2`) was never exported and the static site showed page 1 for every page (variux.com:
